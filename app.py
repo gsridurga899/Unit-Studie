@@ -1,7 +1,7 @@
 import os, re, sqlite3, random
 from collections import Counter
 from functools import wraps
-from flask import Flask, render_template, request, redirect, url_for, session, flash, send_from_directory, abort
+from flask import Flask, Response, render_template, request, redirect, url_for, session, flash, send_from_directory, abort
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -61,6 +61,19 @@ def init_db():
 
 # Initialize the database for both `gunicorn app:app` and `gunicorn wsgi:app`.
 init_db()
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    base = "https://unit-studie-1.onrender.com"
+    pages = ["/", "/explore", "/about"]
+    urls = "".join(
+        f"<url><loc>{base}{page}</loc></url>" for page in pages
+    )
+    xml = '<?xml version="1.0" encoding="UTF-8"?>' \
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' \
+          + urls + '</urlset>'
+    return Response(xml, mimetype="application/xml")
 
 
 @app.route("/google26a110c6fcb12dde.html")

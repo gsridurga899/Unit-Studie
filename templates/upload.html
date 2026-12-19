@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Upload Notes{% endblock %}{% block content %}
+<div class="narrow"><div class="heading"><span class="tag">FACULTY PORTAL</span><h1>Share your <em>knowledge.</em></h1><p>Upload a text-based PDF or TXT file. Unit Studie extracts its text for the AI study tools.</p></div>
+<form class="card form" method="post" enctype="multipart/form-data"><div class="fields">
+{% for key,label,ph in [('course','Course','B.Tech'),('department','Department','AIML'),('regulation','Regulation','R20'),('semester','Semester','4-1'),('subject','Subject','Machine Learning'),('unit','Unit','Unit-1')] %}
+<label>{{label}}<input name="{{key}}" required placeholder="{{ph}}"></label>{% endfor %}</div><label>Choose notes file<input type="file" name="file" accept=".pdf,.txt" required></label><p class="hint">PDF or TXT · maximum 15 MB · scanned image-only PDFs may not provide extractable text.</p><button class="btn primary">Upload notes ↗</button></form></div>{% endblock %}

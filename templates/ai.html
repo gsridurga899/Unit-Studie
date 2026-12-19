@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}AI Study Lab{% endblock %}{% block content %}
+<div class="heading"><span class="tag">✦ AI STUDY LAB · {{note.unit}}</span><h1>{{note.subject}}</h1><p>Study tools based on the text extracted from {{note.original_name}}.</p></div>
+<div class="tool-grid">
+<section class="card ai-card"><span class="ico purple">▤</span><h2>Quick summary</h2><p>Pick out key sentences for a faster revision.</p><form method="post"><input type="hidden" name="action" value="summary"><button class="btn primary">Generate summary</button></form>
+{% if summary %}<div class="output">{{summary}}</div>{% endif %}</section>
+<section class="card ai-card"><span class="ico green">✧</span><h2>Ask from your notes</h2><p>Ask a question using keywords from this unit.</p><form method="post"><input type="hidden" name="action" value="ask"><textarea name="question" required placeholder="What is the main concept of this unit?"></textarea><button class="btn primary">Find explanation</button></form>
+{% if answer %}<div class="output">{{answer}}</div>{% endif %}</section></div>
+<section class="card quiz-card"><span class="ico orange">?</span><h2>Smart practice quiz</h2><p>Create up to five fill-in-the-blank questions from the uploaded text.</p><form method="post"><input type="hidden" name="action" value="quiz"><button class="btn primary">Generate my quiz</button></form>
+{% if quiz %}<form method="post" action="/quiz/submit" class="quiz-list">{% for q in quiz %}<div class="question"><b>{{loop.index}}. {{q.question}}</b>{% for option in q.options %}<label class="option"><input type="radio" name="q{{loop.index0}}" value="{{option}}" required> {{option}}</label>{% endfor %}</div>{% endfor %}<button class="btn primary">Submit answers</button></form>{% endif %}</section>{% endblock %}

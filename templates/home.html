@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Unit Studie | Smart Learning{% endblock %}{% block content %}
+<section class="hero"><div><span class="tag">YOUR UNIVERSITY LEARNING HUB</span><h1>Learn smarter.<br><em>Grow faster.</em></h1>
+<p class="lead">Your university notes, AI study tools and learning progress — together in one simple space.</p>
+<form class="search" action="/explore"><input name="subject" placeholder="Search a subject, unit or course..."><button>Search notes ↗</button></form>
+<div class="hero-actions"><a class="btn light" href="/explore">Explore resources</a><a class="btn ghost" href="/faculty/login">Faculty portal</a></div></div>
+<div class="hero-art"><div class="orbit">✦</div><div class="glass"><div class="book">▤</div><h3>One unit at a time.</h3><p>Read · Ask · Practice · Improve</p><div class="progress"><i></i></div><small>YOUR LEARNING JOURNEY</small></div><div class="float f1">✧ AI Study Buddy</div><div class="float f2">✓ Unit-wise notes</div></div></section>
+<section class="stats"><div><b>{{ note_count }}</b><span>Resources uploaded</span></div><div><b>{{ subject_count }}</b><span>Subjects available</span></div><div><b>24/7</b><span>Learn at your pace</span></div></section>
+<h2 class="center">Your learning toolkit</h2><div class="tiles">
+<a href="/explore" class="tile"><span class="ico purple">▤</span><h3>Explore Notes</h3><p>Find material by course, semester, subject and unit.</p></a>
+<a href="/explore" class="tile"><span class="ico green">✦</span><h3>AI Study Tools</h3><p>Summarize notes, ask questions and create practice quizzes.</p></a>
+<a href="/progress" class="tile"><span class="ico orange">↗</span><h3>My Progress</h3><p>Keep track of quiz scores and downloaded resources.</p></a>
+</div>{% endblock %}

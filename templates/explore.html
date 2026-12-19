@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Explore | Unit Studie{% endblock %}{% block content %}
+<div class="heading"><span class="tag">STUDENT SPACE</span><h1>Explore <em>resources</em></h1><p>Filter your university material and open a unit to study.</p></div>
+<form class="filter card" method="get"><div class="fields">
+{% for key,label,placeholder in [('course','Course','B.Tech'),('department','Department','AIML'),('regulation','Regulation','R20'),('semester','Semester','4-1'),('subject','Subject','Machine Learning')] %}
+<label>{{label}}<input name="{{key}}" value="{{filters[key]}}" placeholder="{{placeholder}}"></label>{% endfor %}</div><button class="btn primary">Apply filters</button></form>
+<div class="resource-head"><h2>Study resources</h2><span>{{notes|length}} result(s)</span></div>
+{% if notes %}<div class="resources">{% for n in notes %}<article class="resource card"><div class="pdf">FILE</div><div class="grow"><span class="tag">{{n.unit}}</span><h3>{{n.subject}}</h3><p>{{n.course}} · {{n.department}} · {{n.regulation}} · {{n.semester}}</p><small>{{n.original_name}}</small></div><a class="btn primary" href="/note/{{n.id}}">Open unit →</a></article>{% endfor %}</div>
+{% else %}<div class="empty card"><h3>No resources found yet</h3><p>Try different filters, or sign in as faculty and upload your first notes.</p><a class="btn primary" href="/faculty/login">Faculty login</a></div>{% endif %}{% endblock %}

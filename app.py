@@ -59,6 +59,10 @@ def init_db():
                        ("FAC001", "faculty@unitstudie.com", generate_password_hash("Faculty@123")))
 
 
+# Initialize the database for both `gunicorn app:app` and `gunicorn wsgi:app`.
+init_db()
+
+
 def login_required(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):

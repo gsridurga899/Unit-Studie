@@ -63,6 +63,11 @@ def init_db():
 init_db()
 
 
+@app.route("/google26a110c6fcb12dde.html")
+def google_site_verification():
+    return send_from_directory(ROOT, "google26a110c6fcb12dde.html", mimetype="text/html")
+
+
 def login_required(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):

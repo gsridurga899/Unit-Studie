@@ -1,0 +1,36 @@
+name: Unpack Unit Studie project
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Unit_Studie_Plus.zip'
+      - '.github/workflows/unpack-project.yml'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Extract project files into repository root
+        run: |
+          test -f Unit_Studie_Plus.zip
+          mkdir -p /tmp/unit-studie-unpack
+          unzip -oq Unit_Studie_Plus.zip -d /tmp/unit-studie-unpack
+          APP_FILE="$(find /tmp/unit-studie-unpack -type f -name app.py -print -quit)"
+          if [ -z "$APP_FILE" ]; then
+            echo "app.py was not found inside the ZIP archive"
+            find /tmp/unit-studie-unpack -maxdepth 3 -type f | head -100
+            exit 1
+          fi
+          APP_DIR="$(dirname "$APP_FILE")"
+          cp -a "$APP_DIR"/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract Unit Studie project files"
+            git push
+          fi
